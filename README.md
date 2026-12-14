@@ -1,60 +1,189 @@
-# Culvert website
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/culvert-typing-on-dark.svg">
+    <img src="public/brand/culvert-typing.svg" alt="Culvert" width="360">
+  </picture>
+</p>
 
-Next.js 16 (App Router, all routes static) + Tailwind v4 + Motion + MDX.
+<h3 align="center">Share localhost with the world.</h3>
 
-## Run
+<p align="center">
+  Public HTTPS URLs for your local apps. Permanent subdomain, no warning page, open-source client.
+</p>
 
-```bash
-npm install
-npm run dev     # http://localhost:3000
-npm run build   # production build
+<p align="center">
+  <a href="https://getculvert.com">Website</a> ·
+  <a href="https://getculvert.com/docs">Docs</a> ·
+  <a href="https://getculvert.com/pricing">Pricing</a> ·
+  <a href="https://getculvert.com/changelog">Changelog</a> ·
+  <a href="https://status.getculvert.com">Status</a>
+</p>
+
+<p align="center">
+  <img alt="Status: public beta" src="https://img.shields.io/badge/status-public%20beta-F97316?style=flat-square&labelColor=18181B">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-FAFAF9?style=flat-square&labelColor=18181B">
+  <img alt="Platforms: macOS, Windows, Linux" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-FAFAF9?style=flat-square&labelColor=18181B">
+</p>
+
+---
+
+Culvert is a tunnel service. Run one command on your machine and get a permanent HTTPS address on the internet that forwards to `localhost`.
+
+```console
+$ culvert http 3000
+✓ Tunnel online
+  https://cal.culvert.app  →  http://localhost:3000
+  Inspector: http://localhost:4040
 ```
 
-## Deploy
+The Culvert client is open source under the MIT licence at [getCulvert/Culvert](https://github.com/getCulvert/Culvert), so you can read exactly what runs on your machine.
 
-Every route prerenders as static. Deploy to Vercel, or Cloudflare Pages with the Next.js adapter.
-Set `NEXT_PUBLIC_SITE_URL` to the real domain so canonical URLs, Open Graph and the sitemap use it.
+> **Public beta.** Commands and flags may still change before 1.0.
 
-Environment variables:
+## Why Culvert
 
-| Variable | Needed for | Default |
-|---|---|---|
-| `RESEND_API_KEY` | Abuse form and Pro waitlist emails | none (forms return an error without it) |
-| `EMAIL_FROM` | Sender address; the domain must be verified in Resend | `Culvert <noreply@getculvert.com>` |
-| `ABUSE_TO` | Where abuse reports go | `abuse@getculvert.com` |
-| `WAITLIST_TO` | Where waitlist sign-ups go | `hello@getculvert.com` |
-| `NEXT_PUBLIC_SITE_URL` | Canonical URLs, Open Graph, sitemap | `https://getculvert.com` |
+- **Permanent subdomain.** Your URL stays the same between restarts, on the free plan too.
+- **No warning page.** Visitors see your app, not an interstitial.
+- **Automatic HTTPS.** Every tunnel gets a valid certificate on `*.culvert.app`.
+- **Request inspector.** See every request at `localhost:4040` and replay it with one click.
+- **Open-source client.** MIT-licensed, on GitHub.
 
-`/status`, `/login` and `/signup` redirect to `status.getculvert.com` and `app.getculvert.com` (see `next.config.ts`).
-Vercel Web Analytics is on; enable it in the Vercel project settings.
+## Install
 
-## Where things live
+**macOS (Homebrew)**
 
-| Path | What |
+```bash
+brew install getculvert/tap/culvert
+```
+
+**Linux**
+
+```bash
+curl -fsSL https://getculvert.com/install.sh | sh
+```
+
+**Windows and anywhere with Node.js (npm)**
+
+```bash
+npx culvert http 3000
+```
+
+Culvert isn't on winget yet.
+
+**Docker**
+
+```bash
+docker run --rm -it --network host ghcr.io/getculvert/culvert http 3000
+```
+
+## Quickstart
+
+```bash
+# 1. Sign in (opens your browser)
+culvert login
+
+# 2. Expose the app running on port 3000
+culvert http 3000
+
+# 3. Open the https://….culvert.app URL from anywhere
+```
+
+Full walkthrough: [getculvert.com/docs/quickstart](https://getculvert.com/docs/quickstart)
+
+## Usage
+
+| Command | What it does |
 |---|---|
-| `src/app/page.tsx` | Homepage |
-| `src/components/HeroDemo.tsx` | Hero product film |
-| `src/app/docs/*/page.mdx` | Docs pages; sidebar order and search index in `src/lib/docs.ts` |
-| `src/app/guides/*/page.mdx` | Guides |
-| `src/app/pricing`, `src/app/vs/ngrok` | Pricing and comparison (ngrok values and "last checked" date at the top of the file) |
-| `src/app/changelog/page.mdx` | Changelog: add new entries at the top |
-| `src/app/(legal)/` | Terms, privacy, acceptable use, abuse |
-| `src/lib/site.ts` | Links, install commands, guide list |
-| `src/app/globals.css` | Colour tokens, gradients and dot textures |
+| `culvert login` | Sign in through your browser and save a token on this machine |
+| `culvert logout` | Remove the saved token |
+| `culvert http <port>` | Expose a local web server over HTTPS |
+| `culvert http <port> --subdomain <name>` | Serve on `<name>.culvert.app` |
+| `culvert http <port> --host-header <value>` | Rewrite the Host header sent to your app |
+| `culvert start <name...>` / `--all` | Start tunnels defined in the config file |
+| `culvert --help` | Show help for any command |
 
-## Placeholders
+See the [CLI reference](https://getculvert.com/docs/cli) for every command and flag.
 
-Every `[SQUARE_BRACKET]` value is left visible. Find them all with:
+### Config file
 
-```bash
-grep -rnoE "\[[A-Z_/]+\]" src | sort -u -t: -k3
+Define several tunnels in `~/.culvert/config.yml`:
+
+```yaml
+tunnels:
+  web:
+    proto: http
+    port: 3000
+    subdomain: cal
+  api:
+    proto: http
+    port: 8080
+    host_header: localhost:8080
 ```
 
-Still open: `[DISCORD_URL]` (footer) and `[VERSION]` · `[DATE]` (changelog).
+```bash
+culvert start --all
+```
 
-## Before launch
+### CI and Docker
 
-- Confirm every command, flag and path in the docs against the real CLI, then remove the draft banner in `src/app/docs/layout.tsx`.
-- Have the legal pages reviewed, then remove the template banner in `src/components/ProseShell.tsx`.
-- Re-check ngrok's pricing page and update `LAST_CHECKED`.
-- Replace the docs search with Pagefind for full-text search.
+Pass your token with the `CULVERT_TOKEN` environment variable:
+
+```yaml
+# GitHub Actions
+- name: Start tunnel
+  run: npx culvert http 3000 &
+  env:
+    CULVERT_TOKEN: ${{ secrets.CULVERT_TOKEN }}
+```
+
+## What people use it for
+
+- **Testing webhooks** from Stripe, GitHub, Shopify, Discord and Twilio against code on your laptop ([guide](https://getculvert.com/guides/webhooks))
+- **Sharing work in progress** with a client or teammate as a live link ([guide](https://getculvert.com/guides/share-localhost))
+- **Reaching a homelab** behind CGNAT without port forwarding ([guide](https://getculvert.com/guides/homelab))
+- **Connecting AI agents** to a local MCP server or API ([guide](https://getculvert.com/guides/mcp))
+
+## Plans
+
+| | Free | Pro (coming soon) |
+|---|---|---|
+| Price | $0 | $8 USD/month |
+| Active tunnels | 4 | 50 |
+| Bandwidth | 10 GB/month | 100 GB/month |
+| Reserved subdomains | 2 | 15 |
+| Custom domains | — | 5 |
+| Request inspector | ✓ | ✓ |
+
+We'll give at least 30 days' notice before reducing free-plan limits. Details: [getculvert.com/pricing](https://getculvert.com/pricing).
+
+## Coming next
+
+Planned, not available yet: TCP tunnels · UDP tunnels · Custom domains · Teams · Private networking.
+
+## How it works
+
+The client opens an outbound connection from your machine to Culvert's edge (in Sydney). Visitors reach `https://<name>.culvert.app`, and the edge forwards each request through that connection to your local port. You don't open any ports or change your router.
+
+If your network blocks UDP, the client falls back to TLS over port 443.
+
+## Security and privacy
+
+- We keep account details and tunnel metadata, with request logs kept for 7 days for abuse handling. We don't sell your data. Read the [privacy policy](https://getculvert.com/privacy).
+- Found a Culvert URL being abused? [Report it](https://getculvert.com/abuse) or email abuse@getculvert.com.
+- Use of the service is covered by the [terms](https://getculvert.com/terms) and [acceptable use policy](https://getculvert.com/acceptable-use).
+
+## Contributing
+
+Issues and pull requests are welcome on [getCulvert/Culvert](https://github.com/getCulvert/Culvert). Open an [issue](https://github.com/getCulvert/Culvert/issues) to report a bug or suggest a feature.
+
+## Licence
+
+The Culvert client is released under the [MIT licence](https://github.com/getCulvert/Culvert/blob/main/LICENSE).
+
+---
+
+<p align="center">
+  <img src="public/brand/culvert-mark.svg" alt="" width="28"><br>
+  <sub>Built by the Culvert team in Australia.</sub><br>
+  <sub>Working on the website itself? See <a href="DEVELOPMENT.md">DEVELOPMENT.md</a>.</sub>
+</p>
