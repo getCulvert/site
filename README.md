@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Culvert website
 
-## Getting Started
+Next.js 16 (App Router, all routes static) + Tailwind v4 + Motion + MDX.
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Every route prerenders as static. Deploy to Vercel, or Cloudflare Pages with the Next.js adapter.
+Set `NEXT_PUBLIC_SITE_URL` to the real domain so canonical URLs, Open Graph and the sitemap use it.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Environment variables:
 
-## Learn More
+| Variable | Needed for | Default |
+|---|---|---|
+| `RESEND_API_KEY` | Abuse form and Pro waitlist emails | none (forms return an error without it) |
+| `EMAIL_FROM` | Sender address; the domain must be verified in Resend | `Culvert <noreply@getculvert.com>` |
+| `ABUSE_TO` | Where abuse reports go | `abuse@getculvert.com` |
+| `WAITLIST_TO` | Where waitlist sign-ups go | `hello@getculvert.com` |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URLs, Open Graph, sitemap | `https://getculvert.com` |
 
-To learn more about Next.js, take a look at the following resources:
+`/status`, `/login` and `/signup` redirect to `status.getculvert.com` and `app.getculvert.com` (see `next.config.ts`).
+Vercel Web Analytics is on; enable it in the Vercel project settings.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Where things live
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Path | What |
+|---|---|
+| `src/app/page.tsx` | Homepage |
+| `src/components/HeroDemo.tsx` | Hero product film |
+| `src/app/docs/*/page.mdx` | Docs pages; sidebar order and search index in `src/lib/docs.ts` |
+| `src/app/guides/*/page.mdx` | Guides |
+| `src/app/pricing`, `src/app/vs/ngrok` | Pricing and comparison (ngrok values and "last checked" date at the top of the file) |
+| `src/app/changelog/page.mdx` | Changelog: add new entries at the top |
+| `src/app/(legal)/` | Terms, privacy, acceptable use, abuse |
+| `src/lib/site.ts` | Links, install commands, guide list |
+| `src/app/globals.css` | Colour tokens, gradients and dot textures |
 
-## Deploy on Vercel
+## Placeholders
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Every `[SQUARE_BRACKET]` value is left visible. Find them all with:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+grep -rnoE "\[[A-Z_/]+\]" src | sort -u -t: -k3
+```
+
+Still open: `[DISCORD_URL]` (footer) and `[VERSION]` · `[DATE]` (changelog).
+
+## Before launch
+
+- Confirm every command, flag and path in the docs against the real CLI, then remove the draft banner in `src/app/docs/layout.tsx`.
+- Have the legal pages reviewed, then remove the template banner in `src/components/ProseShell.tsx`.
+- Re-check ngrok's pricing page and update `LAST_CHECKED`.
+- Replace the docs search with Pagefind for full-text search.
