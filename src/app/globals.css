@@ -1,26 +1,207 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Culvert brand tokens: these are the only colours used on the site. */
+@theme {
+  --color-ink: #18181b;
+  --color-paper: #fafaf9;
+  --color-white: #ffffff;
+  --color-orange: #f97316;
+  --color-orange-hover: #ea580c;
+  --color-muted: #52525b;
+  --color-border: #e4e4e7;
+  --color-code-bg: #18181b;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--color-orange);
+  color: var(--color-ink);
+}
+
+/* Orange focus rings everywhere, per the brief. */
+:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Page frame: vertical rails with dot markers on each section divider (aside.com-style). */
+.frame {
+  max-width: 1248px;
+  margin-inline: auto;
+  border-inline: 1px solid var(--color-border);
+  position: relative;
+}
+.divider {
+  position: relative;
+  border-top: 1px solid var(--color-border);
+}
+.divider > .frame {
+  border-inline: 0;
+  height: 0;
+}
+.divider > .frame::before,
+.divider > .frame::after {
+  content: "";
+  position: absolute;
+  top: -4.5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-ink);
+}
+.divider > .frame::before {
+  left: -4px;
+}
+.divider > .frame::after {
+  right: -4px;
+}
+.divider-dark {
+  border-top-color: #2e2e33;
+  background: var(--color-ink);
+}
+.divider-dark > .frame::before,
+.divider-dark > .frame::after {
+  background: var(--color-paper);
+}
+
+/* ---- Gradients (aside.com-style): soft colour washes plus dotted halftone overlays ---- */
+
+/* Hero sky: warm orange + peach + a faint cool tint, drifting slowly. */
+.hero-wash {
+  background:
+    radial-gradient(40% 55% at 18% 8%, rgba(249, 115, 22, 0.3), transparent 70%),
+    radial-gradient(38% 50% at 85% 12%, rgba(253, 186, 116, 0.5), transparent 70%),
+    radial-gradient(45% 45% at 60% 0%, rgba(186, 214, 255, 0.5), transparent 70%),
+    radial-gradient(60% 40% at 50% 75%, rgba(249, 115, 22, 0.1), transparent 75%);
+  background-size: 140% 140%;
+  animation: wash-drift 18s ease-in-out infinite alternate;
+}
+@keyframes wash-drift {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 30%; }
+}
+
+/* Halftone dots that fade out across a gradient mask. */
+.dots {
+  --dot: rgba(24, 24, 27, 0.18);
+  --gap: 14px;
+  background-image: radial-gradient(circle at center, var(--dot) 1.1px, transparent 1.6px);
+  background-size: var(--gap) var(--gap);
+}
+.dots-orange { --dot: rgba(249, 115, 22, 0.55); }
+.dots-paper { --dot: rgba(250, 250, 249, 0.22); }
+.dots-fine { --gap: 9px; }
+
+.mask-hero {
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 20%, #000 10%, transparent 75%);
+}
+.mask-bottom {
+  mask-image: linear-gradient(to top, #000 0%, transparent 85%);
+}
+.mask-top-right {
+  mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 70%);
+}
+.mask-halo {
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 20%, transparent 75%);
+}
+
+/* Dark-section glow wash rising from the bottom (final CTA). */
+.cta-wash {
+  background:
+    radial-gradient(55% 70% at 50% 115%, rgba(249, 115, 22, 0.45), transparent 70%),
+    radial-gradient(30% 40% at 15% 110%, rgba(253, 186, 116, 0.25), transparent 70%),
+    radial-gradient(30% 40% at 85% 110%, rgba(186, 214, 255, 0.15), transparent 70%);
+}
+
+/* Soft wash used inside cards and visuals. */
+.card-wash {
+  background:
+    radial-gradient(80% 90% at 100% 0%, rgba(253, 186, 116, 0.28), transparent 60%),
+    radial-gradient(70% 80% at 0% 100%, rgba(186, 214, 255, 0.25), transparent 60%),
+    var(--color-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-wash { animation: none; }
+}
+
+/* Blinking block cursor: the brand motif, used only in hero terminals. */
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.cursor-block {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  background: var(--color-orange);
+  animation: cursor-blink 1s steps(1, end) infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes flow {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .cursor-block {
+    animation: none;
+  }
 }
