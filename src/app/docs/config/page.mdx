@@ -1,0 +1,37 @@
+export const metadata = { title: "Config file · Culvert docs", description: "Define several tunnels in one YAML file." };
+
+# Config file
+
+<p className="mt-3 text-[18px] text-muted">Define several tunnels in one YAML file.</p>
+
+Instead of flags, you can describe tunnels in a YAML file and start them together.
+
+The config file lives at `~/.culvert/config.yml`.
+
+## Example
+
+```yaml
+tunnels:
+  web:
+    proto: http
+    port: 3000
+    subdomain: cal
+  api:
+    proto: http
+    port: 8080
+    host_header: localhost:8080
+```
+
+## Start tunnels
+
+```bash
+culvert start web api
+```
+
+Start every tunnel in the file:
+
+```bash
+culvert start --all
+```
+
+Each active tunnel counts towards your plan's tunnel limit. See [Limits](/docs/limits).

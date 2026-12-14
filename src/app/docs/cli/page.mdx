@@ -1,0 +1,49 @@
+export const metadata = { title: "CLI reference · Culvert docs", description: "Every command and flag." };
+
+# CLI reference
+
+<p className="mt-3 text-[18px] text-muted">Every command and flag.</p>
+
+## culvert login
+
+Sign in through your browser and save an auth token on this machine.
+
+## culvert logout
+
+Remove the saved token from this machine.
+
+## culvert http
+
+```bash
+culvert http <port|host:port> [flags]
+```
+
+| Flag | Description |
+|---|---|
+| `--subdomain <name>` | Serve on `<name>.culvert.app` |
+| `--host-header <value>` | Rewrite the Host header sent to your app |
+
+## culvert tcp
+
+**Coming soon.**
+
+```bash
+culvert tcp <port|host:port>
+```
+
+Forward raw TCP connections to a local port.
+
+## culvert start
+
+```bash
+culvert start <name...> | --all
+```
+
+Start tunnels defined in the [config file](/docs/config).
+
+## Global flags
+
+| Flag | Description |
+|---|---|
+| `--help` | Show help for any command |
+| `--version` | Print the client version |

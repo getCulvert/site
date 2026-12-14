@@ -1,0 +1,41 @@
+export const metadata = { title: "TCP tunnels · Culvert docs", description: "Expose databases, SSH and game servers over TCP." };
+
+# TCP tunnels
+
+<p className="mt-3 text-[18px] text-muted">Expose databases, SSH and game servers over TCP.</p>
+
+> **Coming soon.** TCP tunnels aren't available yet. This page describes how they'll work.
+
+A TCP tunnel forwards raw TCP connections. Use it for anything that doesn't speak HTTP: databases, SSH, game servers and more.
+
+```bash
+culvert tcp <port>
+```
+
+## SSH
+
+```bash
+culvert tcp 22
+```
+
+The client prints a public address and port. Connect with:
+
+```bash
+ssh -p <public-port> user@<public-host>
+```
+
+## Postgres
+
+```bash
+culvert tcp 5432
+```
+
+```bash
+psql "postgres://user@<public-host>:<public-port>/mydb"
+```
+
+> Anyone who knows the address can try to connect. Keep strong passwords on anything you expose, and stop the tunnel when you're done.
+
+## UDP
+
+UDP tunnels are planned but not available yet.

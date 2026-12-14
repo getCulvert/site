@@ -1,0 +1,49 @@
+export const metadata = { title: "Quickstart · Culvert docs", description: "Install, log in, and start your first tunnel." };
+
+# Quickstart
+
+<p className="mt-3 text-[18px] text-muted">Install, log in, and start your first tunnel.</p>
+
+Get a public HTTPS URL for an app on your machine in four steps.
+
+## 1. Install the client
+
+```bash
+brew install getculvert/tap/culvert
+```
+
+Using Windows, Linux, npm or Docker? See [Installation](/docs/installation).
+
+## 2. Log in
+
+```bash
+culvert login
+```
+
+This opens your browser so you can sign in. The client stores a token on your machine. See [Authentication](/docs/authentication).
+
+## 3. Start a tunnel
+
+Run your app (here on port 3000), then in another terminal:
+
+```bash
+culvert http 3000
+```
+
+```text
+✓ Tunnel online
+  https://cal.culvert.app  →  http://localhost:3000
+  Inspector: http://localhost:4040
+```
+
+## 4. Open the URL
+
+Open the `https://….culvert.app` address in any browser, on any network. Visitors go straight to your app: there is no warning page in front of it.
+
+Your subdomain stays the same next time you run `culvert http`, so you can paste it into webhook settings once.
+
+## Next steps
+
+- [Watch and replay requests](/docs/inspector) at `localhost:4040`
+- [Share your work](/guides/share-localhost) with a live link
+- [Run several tunnels](/docs/config) from one config file

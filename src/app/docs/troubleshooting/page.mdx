@@ -1,0 +1,34 @@
+export const metadata = { title: "Troubleshooting · Culvert docs", description: "UDP blocked, corporate proxies and reconnects." };
+
+# Troubleshooting
+
+<p className="mt-3 text-[18px] text-muted">UDP blocked, corporate proxies and reconnects.</p>
+
+## UDP is blocked
+
+Some networks block UDP. If the client can't connect over its usual transport, it falls back to TLS over port 443, which looks like ordinary HTTPS traffic. You don't need to do anything. The connection may be a little slower.
+
+## Corporate proxies
+
+If your network sends traffic through an HTTP proxy, set the standard environment variable before starting the client:
+
+```bash
+export HTTPS_PROXY=http://proxy.example.com:8080
+culvert http 3000
+```
+
+Some proxies inspect TLS and replace certificates. If the client reports a certificate error, ask your IT team whether that's happening.
+
+## Reconnects
+
+If your connection drops (Wi-Fi changes, laptop sleeps), the client reconnects by itself and keeps the same URL. Requests that arrive while it's offline fail, so services that send webhooks may retry them.
+
+## My app works locally but not through the tunnel
+
+- Check the port: `culvert http 3000` must match the port your app listens on.
+- Some dev servers reject unknown host names. Try `--host-header localhost:3000`.
+- Look at the request in the [inspector](/docs/inspector) at `localhost:4040` to see the response your app sent.
+
+## Still stuck?
+
+Open an issue on [GitHub](https://github.com/getCulvert/Culvert/issues) or email support@getculvert.com.

@@ -1,0 +1,46 @@
+export const metadata = { title: "Access your home server behind CGNAT · Culvert", description: "Reach a self-hosted app from anywhere, without port forwarding or touching your router." };
+
+# Access your home server behind CGNAT
+
+<p className="mt-4 text-[19px] text-muted">Reach a self-hosted app from anywhere, without port forwarding or touching your router.</p>
+
+Many ISPs put home connections behind CGNAT, which means you can't forward a port to your server at all. A Culvert tunnel dials out from your server, so it works behind CGNAT, double NAT and strict routers.
+
+## 1. Install the client on the server
+
+On the machine that runs your app:
+
+```bash
+curl -fsSL https://getculvert.com/install.sh | sh
+culvert login
+```
+
+## 2. Expose the app
+
+For a web app such as Home Assistant on port 8123:
+
+```bash
+culvert http 8123 --subdomain myhome
+```
+
+It's now at `https://myhome.culvert.app`, with HTTPS handled for you.
+
+## 3. Forward to another machine on your network
+
+The client can forward to any host it can reach:
+
+```bash
+culvert http 192.168.1.20:8096
+```
+
+## 4. Run it as a service
+
+Keep the tunnel running after reboots with a config file and a system service. Define your tunnels in the [config file](/docs/config), then run `culvert start --all` from your init system (for example a systemd unit or Docker Compose with `restart: unless-stopped`).
+
+## 5. Lock it down
+
+Your app is now reachable by anyone with the URL:
+
+- Turn on your app's own login.
+- Don't expose admin panels you don't need.
+- Don't expose SSH. [TCP tunnels](/docs/tcp-tunnels) for SSH are coming soon.

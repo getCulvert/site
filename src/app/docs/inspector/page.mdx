@@ -1,0 +1,33 @@
+export const metadata = { title: "Request inspector · Culvert docs", description: "See and replay every request at localhost:4040." };
+
+# Request inspector
+
+<p className="mt-3 text-[18px] text-muted">See and replay every request at localhost:4040.</p>
+
+While a tunnel runs, the client serves an inspector on your machine:
+
+```text
+http://localhost:4040
+```
+
+It lists every request that came through the tunnel, newest first.
+
+## What you can see
+
+For each request:
+
+- Method, path, status code and timing
+- Request headers and body
+- Response headers and body
+
+Webhook payloads from services like Stripe or GitHub show up formatted, so you can check exactly what was sent.
+
+## Replay a request
+
+Select a request and click **Replay**. The client sends the same request to your local app again.
+
+This is the fastest way to debug a webhook handler: fix your code, then replay the original event instead of triggering a new one.
+
+## Privacy
+
+The inspector runs on your machine and listens on `localhost` only. What the Culvert service itself logs is described in the [privacy policy](/privacy).

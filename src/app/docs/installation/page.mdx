@@ -1,0 +1,55 @@
+export const metadata = { title: "Installation · Culvert docs", description: "Install the client on macOS, Windows, Linux, npm or Docker." };
+
+# Installation
+
+<p className="mt-3 text-[18px] text-muted">Install the client on macOS, Windows, Linux, npm or Docker.</p>
+
+The Culvert client is a single program. It runs on macOS, Windows and Linux. Its source is on [GitHub](https://github.com/getCulvert/Culvert) under the MIT licence.
+
+## macOS (Homebrew)
+
+```bash
+brew install getculvert/tap/culvert
+```
+
+## Windows
+
+Culvert isn't on winget yet. On Windows, run it with npm:
+
+```powershell
+npx culvert http 3000
+```
+
+## Linux
+
+```bash
+curl -fsSL https://getculvert.com/install.sh | sh
+```
+
+> Prefer to read a script before running it? Download it first, read it, then run it with `sh`.
+
+## npm
+
+Run without installing anything globally:
+
+```bash
+npx culvert http 3000
+```
+
+## Docker
+
+```bash
+docker run --rm -it --network host ghcr.io/getculvert/culvert http 3000
+```
+
+`--network host` lets the container reach services on your machine's `localhost`. See [CI and Docker](/docs/ci-docker) for more.
+
+## Check the install
+
+```bash
+culvert --version
+```
+
+## Update
+
+Use the same package manager you installed with, for example `brew upgrade culvert`.

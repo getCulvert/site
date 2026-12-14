@@ -1,0 +1,39 @@
+export const metadata = { title: "Share localhost with a public URL · Culvert", description: "Send a client or teammate a live link to the app running on your machine." };
+
+# Share localhost with a public URL
+
+<p className="mt-4 text-[19px] text-muted">Send a client or teammate a live link to the app running on your machine.</p>
+
+A screen recording goes out of date the moment you change something. A live link doesn't.
+
+## 1. Run your app
+
+Start your dev server as normal, for example on port 5173.
+
+## 2. Start a tunnel
+
+```bash
+culvert http 5173
+```
+
+Your app is now at an address like `https://cal.culvert.app`.
+
+## 3. Fix host checks if needed
+
+Some dev servers only accept requests for `localhost`. If the page doesn't load through the tunnel, rewrite the Host header:
+
+```bash
+culvert http 5173 --host-header localhost:5173
+```
+
+Or allow the `culvert.app` host in your dev server's config.
+
+## 4. Send the link
+
+Paste the URL into a message. Your client opens your app directly, with no warning page in front of it. Hot reload keeps working, so they see changes as you make them.
+
+## 5. Stop sharing
+
+Press `Ctrl+C` in the terminal. The URL stops working straight away.
+
+> Your subdomain stays the same next time you start the tunnel, so the same link works for the next review.

@@ -1,0 +1,33 @@
+export const metadata = { title: "Authentication · Culvert docs", description: "Log in from the CLI, manage tokens, and log out." };
+
+# Authentication
+
+<p className="mt-3 text-[18px] text-muted">Log in from the CLI, manage tokens, and log out.</p>
+
+## Log in
+
+```bash
+culvert login
+```
+
+The client opens your browser. Sign in, approve the request, and return to the terminal. The client saves an auth token on your machine so later commands don't ask again.
+
+No browser on the machine (for example over SSH)? The client prints a link you can open on another device.
+
+## Tokens
+
+The saved token is tied to your account. Treat it like a password:
+
+- Don't commit it to a repository.
+- In CI, pass it as a secret. See [CI and Docker](/docs/ci-docker).
+- If a token leaks, revoke it from the dashboard at `https://app.getculvert.com` and log in again.
+
+The token is stored at `~/.culvert/config.yml`.
+
+## Log out
+
+```bash
+culvert logout
+```
+
+This removes the saved token from this machine. Running tunnels from this machine stop.

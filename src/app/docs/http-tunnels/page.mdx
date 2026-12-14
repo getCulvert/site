@@ -1,0 +1,51 @@
+export const metadata = { title: "HTTP tunnels · Culvert docs", description: "Expose a local web server with a permanent HTTPS URL." };
+
+# HTTP tunnels
+
+<p className="mt-3 text-[18px] text-muted">Expose a local web server with a permanent HTTPS URL.</p>
+
+An HTTP tunnel gives a local web server a public HTTPS address on `*.culvert.app`.
+
+```bash
+culvert http <port>
+```
+
+```bash
+culvert http 3000
+```
+
+Every tunnel gets a valid certificate automatically. Requests arrive at your app as plain HTTP on `localhost`.
+
+## Choose a subdomain
+
+```bash
+culvert http 3000 --subdomain cal
+```
+
+This serves your app at `https://cal.culvert.app`. Reserved subdomains are yours across restarts. The number you can reserve depends on your plan; see [Limits](/docs/limits).
+
+Without `--subdomain`, Culvert reuses your account's default subdomain, so the URL stays the same between runs.
+
+## Rewrite the Host header
+
+Some dev servers only answer requests for `localhost`, or route by host name. Use `--host-header` to rewrite it:
+
+```bash
+culvert http 8080 --host-header localhost:8080
+```
+
+## Point at another host
+
+To forward to a service on another machine on your network, give a host and port:
+
+```bash
+culvert http 192.168.1.20:8123
+```
+
+## No warning page
+
+Visitors see your app directly. Culvert doesn't put an interstitial page in front of your tunnel.
+
+## Watch traffic
+
+Every request through the tunnel shows up in the [request inspector](/docs/inspector) at `http://localhost:4040`.

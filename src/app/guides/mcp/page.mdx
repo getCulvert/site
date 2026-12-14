@@ -1,0 +1,35 @@
+export const metadata = { title: "Expose a local MCP server to AI agents · Culvert", description: "Give a Model Context Protocol server on your machine a public HTTPS URL that AI tools can reach." };
+
+# Expose a local MCP server to AI agents
+
+<p className="mt-4 text-[19px] text-muted">Give a Model Context Protocol server on your machine a public HTTPS URL that AI tools can reach.</p>
+
+Hosted AI tools can't reach `localhost`. A tunnel gives your local MCP server a stable HTTPS address they can call, while it keeps running on your machine.
+
+## 1. Run your MCP server over HTTP
+
+Start your server with an HTTP transport, for example on port 8000 at `/mcp`.
+
+## 2. Start a tunnel
+
+```bash
+culvert http 8000 --subdomain my-mcp
+```
+
+Your server is now at:
+
+```text
+https://my-mcp.culvert.app/mcp
+```
+
+## 3. Add it to your AI client
+
+In your AI tool's connector or MCP settings, add a remote server with that URL. Because the subdomain is permanent, you don't need to update the setting each time you restart.
+
+## 4. Watch the calls
+
+Open `http://localhost:4040` to see each request the AI tool makes: the tool calls, the arguments, and your server's responses. Replay a call after changing your code.
+
+## 5. Protect it
+
+A public MCP server can be called by anyone who finds the URL. Require authentication in your server (for example a bearer token or OAuth) before exposing tools that read or change data.

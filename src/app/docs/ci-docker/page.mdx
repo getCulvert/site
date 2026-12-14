@@ -1,0 +1,47 @@
+export const metadata = { title: "CI and Docker · Culvert docs", description: "Run the client in CI pipelines and containers." };
+
+# CI and Docker
+
+<p className="mt-3 text-[18px] text-muted">Run the client in CI pipelines and containers.</p>
+
+You can run the client anywhere it can reach the internet over port 443.
+
+## In CI
+
+Store your auth token as a secret in your CI provider, then pass it to the client.
+
+```yaml
+# Example: GitHub Actions
+- name: Start tunnel
+  run: npx culvert http 3000 &
+  env:
+    CULVERT_TOKEN: ${{ secrets.CULVERT_TOKEN }}
+```
+
+Uses for this:
+
+- Give a preview build a public URL for testing.
+- Receive real webhooks in an end-to-end test.
+
+## In Docker
+
+Use the image with host networking so the client can reach services on the host:
+
+```bash
+docker run --rm -it --network host ghcr.io/getculvert/culvert http 3000
+```
+
+## Docker Compose
+
+Run the client next to your app and point it at the service name:
+
+```yaml
+services:
+  app:
+    build: .
+  culvert:
+    image: ghcr.io/getculvert/culvert
+    command: http app:3000
+    environment:
+      - CULVERT_TOKEN=${CULVERT_TOKEN}
+```

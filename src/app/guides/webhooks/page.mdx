@@ -1,0 +1,67 @@
+export const metadata = { title: "Test Stripe webhooks locally · Culvert", description: "Point Stripe at a stable public URL that forwards to your laptop, then inspect and replay events. Also covers GitHub, Shopify and Discord." };
+
+# Test Stripe webhooks locally
+
+<p className="mt-4 text-[19px] text-muted">Point Stripe at a stable public URL that forwards to your laptop, then inspect and replay events. Also covers GitHub, Shopify and Discord.</p>
+
+Webhook providers need a public HTTPS URL. Your handler runs on `localhost`. A Culvert tunnel connects the two, and because the URL stays the same between restarts, you only set it up once.
+
+## 1. Start your app
+
+Run your app with its webhook route, for example `POST /webhooks/stripe` on port 3000.
+
+## 2. Start a tunnel
+
+```bash
+culvert http 3000
+```
+
+```text
+✓ Tunnel online
+  https://cal.culvert.app  →  http://localhost:3000
+  Inspector: http://localhost:4040
+```
+
+## 3. Add the endpoint in Stripe
+
+In the Stripe Dashboard, open **Developers → Webhooks**, add an endpoint, and enter:
+
+```text
+https://cal.culvert.app/webhooks/stripe
+```
+
+Choose the events you need, such as `checkout.session.completed`. Copy the signing secret into your app's environment so it can verify signatures.
+
+## 4. Trigger an event
+
+Make a test-mode payment, or use **Send test webhook** in the dashboard. The request appears in your terminal and at `http://localhost:4040`.
+
+## 5. Replay while you fix your handler
+
+Found a bug? Fix your code, then open the inspector and click **Replay** on the original event. No need to make another payment.
+
+> Stripe signs each event with a timestamp. Replaying an old event may fail signature checks if your handler rejects old timestamps. Relax that check in development only.
+
+## GitHub
+
+In your repository, open **Settings → Webhooks → Add webhook**. Set the payload URL to:
+
+```text
+https://cal.culvert.app/webhooks/github
+```
+
+Set the content type to `application/json` and add a secret. Redeliver past events from GitHub's **Recent Deliveries** tab, or replay them from the Culvert inspector.
+
+## Shopify
+
+For app webhooks, set the endpoint to your tunnel URL in your app configuration, for example `https://cal.culvert.app/webhooks/shopify`. Shopify requires HTTPS, which every Culvert tunnel has.
+
+## Discord
+
+For an interactions endpoint, open your app in the Discord Developer Portal and set **Interactions Endpoint URL** to:
+
+```text
+https://cal.culvert.app/interactions
+```
+
+Discord sends a verification request when you save, so start the tunnel and your app first.
