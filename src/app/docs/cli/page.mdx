@@ -6,22 +6,26 @@ export const metadata = { title: "CLI reference · Culvert docs", description: "
 
 ## culvert login
 
-Sign in through your browser and save an auth token on this machine.
+Sign in through your browser and save an auth token on this machine. See [Authentication](/docs/authentication).
 
 ## culvert logout
 
-Remove the saved token from this machine.
+Revoke this machine's token and remove it.
 
 ## culvert http
 
 ```bash
-culvert http <port|host:port> [flags]
+culvert http <port|host:port|https://host:port> [flags]
 ```
 
 | Flag | Description |
 |---|---|
-| `--subdomain <name>` | Serve on `<name>.culvert.app` |
-| `--host-header <value>` | Rewrite the Host header sent to your app |
+| `--subdomain <name>` | Serve on `<name>.culvert.app` (one of your reserved subdomains, or reserve it if you have a free slot) |
+| `--host-header <value>` | Rewrite the Host header sent to your app. Use `rewrite` to send the target's own host |
+| `--inspect=false` | Turn off the [request inspector](/docs/inspector) |
+| `--inspect-addr <addr>` | Inspector address (default `127.0.0.1:4040`) |
+| `--insecure-target` | Skip certificate checks for an `https://` target with a self-signed certificate |
+| `--log <text\|json>` | Output format. Use `json` in CI |
 
 ## culvert tcp
 
@@ -36,14 +40,63 @@ Forward raw TCP connections to a local port.
 ## culvert start
 
 ```bash
-culvert start <name...> | --all
+culvert start [name...]
 ```
 
-Start tunnels defined in the [config file](/docs/config).
+Start the tunnels defined in the [config file](/docs/config). With no names, it starts all of them.
+
+## culvert status
+
+Show your account, plan, usage this month and active tunnels.
+
+## culvert subdomains
+
+```bash
+culvert subdomains list
+culvert subdomains reserve <name>
+culvert subdomains release <name>
+```
+
+Manage your reserved subdomains. How many you can reserve depends on your plan; see [Limits](/docs/limits).
+
+## culvert config
+
+```bash
+culvert config path       # print the config file location
+culvert config validate   # check the file and report errors with line numbers
+```
+
+## culvert version
+
+Print the client version. Same as `--version`.
 
 ## Global flags
 
 | Flag | Description |
 |---|---|
-| `--help` | Show help for any command |
+| `--config <path>` | Config file (default `~/.culvert/config.yml`) |
+| `--token <token>` | Use this token. Prefer `CULVERT_TOKEN`: a flag ends up in your shell history |
+| `--no-color` | Plain output |
+| `--verbose` | More detail, for debugging |
 | `--version` | Print the client version |
+| `--help` | Show help for any command |
+
+## Environment variables
+
+| Variable | Description |
+|---|---|
+| `CULVERT_TOKEN` | Auth token, for CI and Docker |
+| `CULVERT_CONFIG` | Config file path |
+| `CULVERT_NO_UPDATE_CHECK` | Set to `1` to skip the daily new-version check |
+| `HTTPS_PROXY`, `NO_PROXY` | Connect through an HTTP proxy. See [Troubleshooting](/docs/troubleshooting) |
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | Normal exit |
+| `1` | Error |
+| `2` | Authentication failed |
+| `3` | Feature not available yet |
+| `4` | Plan limit reached |
+| `5` | Config error |

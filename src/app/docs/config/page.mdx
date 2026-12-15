@@ -6,32 +6,47 @@ export const metadata = { title: "Config file · Culvert docs", description: "De
 
 Instead of flags, you can describe tunnels in a YAML file and start them together.
 
-The config file lives at `~/.culvert/config.yml`.
+The config file lives at `~/.culvert/config.yml` (`%USERPROFILE%\.culvert\config.yml` on Windows). Run `culvert config path` to print it.
 
 ## Example
 
 ```yaml
+version: 1
 tunnels:
   web:
     proto: http
-    port: 3000
+    target: 3000
     subdomain: cal
   api:
     proto: http
-    port: 8080
-    host_header: localhost:8080
+    target: 127.0.0.1:8080
+    host_header: rewrite
 ```
 
+- `target` takes the same forms as `culvert http`: a port, `host:port`, or `https://host:port`.
+- `host_header` takes a value such as `localhost:8080`, or `rewrite` to send the target's own host.
+- Flags and `CULVERT_*` environment variables override the file.
+
 ## Start tunnels
+
+Start every tunnel in the file:
+
+```bash
+culvert start
+```
+
+Or only some of them:
 
 ```bash
 culvert start web api
 ```
 
-Start every tunnel in the file:
+Each active tunnel counts towards your plan's tunnel limit. See [Limits](/docs/limits).
+
+## Check the file
 
 ```bash
-culvert start --all
+culvert config validate
 ```
 
-Each active tunnel counts towards your plan's tunnel limit. See [Limits](/docs/limits).
+Errors are reported with line numbers. Unknown keys are warnings, so a newer config still works with an older client.

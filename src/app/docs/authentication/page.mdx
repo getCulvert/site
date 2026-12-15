@@ -22,7 +22,9 @@ The saved token is tied to your account. Treat it like a password:
 - In CI, pass it as a secret. See [CI and Docker](/docs/ci-docker).
 - If a token leaks, revoke it from the dashboard at `https://app.getculvert.com` and log in again.
 
-The token is stored at `~/.culvert/config.yml`.
+The token is stored in your operating system's keychain. On machines without one, such as a headless Linux server, it goes in `~/.culvert/credentials`, readable only by you.
+
+For CI, create a separate named token in the dashboard and pass it as `CULVERT_TOKEN`. That way you can revoke it without logging out your own machine.
 
 ## Log out
 
@@ -30,4 +32,4 @@ The token is stored at `~/.culvert/config.yml`.
 culvert logout
 ```
 
-This removes the saved token from this machine. Running tunnels from this machine stop.
+This revokes the token and removes it from this machine. Running tunnels that use it stop.

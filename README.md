@@ -65,7 +65,7 @@ curl -fsSL https://getculvert.com/install.sh | sh
 **Windows and anywhere with Node.js (npm)**
 
 ```bash
-npx culvert http 3000
+npx @getculvert/culvert http 3000
 ```
 
 Culvert isn't on winget yet.
@@ -99,7 +99,8 @@ Full walkthrough: [getculvert.com/docs/quickstart](https://getculvert.com/docs/q
 | `culvert http <port>` | Expose a local web server over HTTPS |
 | `culvert http <port> --subdomain <name>` | Serve on `<name>.culvert.app` |
 | `culvert http <port> --host-header <value>` | Rewrite the Host header sent to your app |
-| `culvert start <name...>` / `--all` | Start tunnels defined in the config file |
+| `culvert start [name...]` | Start tunnels from the config file (all of them if no names) |
+| `culvert status` | Show your plan, usage and active tunnels |
 | `culvert --help` | Show help for any command |
 
 See the [CLI reference](https://getculvert.com/docs/cli) for every command and flag.
@@ -109,19 +110,20 @@ See the [CLI reference](https://getculvert.com/docs/cli) for every command and f
 Define several tunnels in `~/.culvert/config.yml`:
 
 ```yaml
+version: 1
 tunnels:
   web:
     proto: http
-    port: 3000
+    target: 3000
     subdomain: cal
   api:
     proto: http
-    port: 8080
-    host_header: localhost:8080
+    target: 127.0.0.1:8080
+    host_header: rewrite
 ```
 
 ```bash
-culvert start --all
+culvert start
 ```
 
 ### CI and Docker
@@ -131,7 +133,7 @@ Pass your token with the `CULVERT_TOKEN` environment variable:
 ```yaml
 # GitHub Actions
 - name: Start tunnel
-  run: npx culvert http 3000 &
+  run: npx @getculvert/culvert http 3000 &
   env:
     CULVERT_TOKEN: ${{ secrets.CULVERT_TOKEN }}
 ```

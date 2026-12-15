@@ -23,7 +23,7 @@ export default function GuideLayout({ children }: { children: React.ReactNode })
                 <div className="relative">
                   <h2 className="text-[28px] font-semibold">Get your first tunnel in 30 seconds.</h2>
                   <code className="mt-5 inline-block font-mono text-[14px]">
-                    <span className="text-orange">$</span> npx culvert http 3000
+                    <span className="text-orange">$</span> npx @getculvert/culvert http 3000
                   </code>
                   <div className="mt-6">
                     <Link

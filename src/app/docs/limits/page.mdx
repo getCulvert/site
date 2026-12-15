@@ -21,7 +21,12 @@ We'll give at least 30 days' notice before reducing free-plan limits.
 ## What happens at a limit
 
 - **Tunnels:** starting another tunnel past the limit fails with a clear error. Stop one first.
-- **Bandwidth:** traffic is slowed down until your allowance resets at the start of the next month.
+- **Bandwidth:** traffic is slowed down, not stopped: to 1 Mbit/s on Free and 5 Mbit/s on Pro, until your allowance resets at the start of the next calendar month (UTC). We email you at 80% and 100%.
+- **Requests:** there's no limit on the number of requests.
+
+## Abuse protection
+
+Separately from plan limits, every tunnel has safety limits that protect the service from floods and DDoS attacks: a cap on simultaneous connections, on new connections per second, and on connections from a single source. Normal traffic doesn't come near them. When one is hit, visitors get a `503` with a `Retry-After` header until the flood stops.
 
 ## Fair use
 

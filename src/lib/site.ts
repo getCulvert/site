@@ -9,9 +9,9 @@ export const site = {
 
 export const install = [
   { id: "macos", label: "macOS (Homebrew)", cmd: "brew install getculvert/tap/culvert" },
-  { id: "windows", label: "Windows", cmd: "npx culvert http 3000" },
+  { id: "windows", label: "Windows", cmd: "npx @getculvert/culvert http 3000" },
   { id: "linux", label: "Linux", cmd: "curl -fsSL https://getculvert.com/install.sh | sh" },
-  { id: "npm", label: "npm", cmd: "npx culvert http 3000" },
+  { id: "npm", label: "npm", cmd: "npx @getculvert/culvert http 3000" },
   { id: "docker", label: "Docker", cmd: "docker run --rm -it --network host ghcr.io/getculvert/culvert http 3000" },
 ];
 

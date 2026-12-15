@@ -348,9 +348,9 @@ export default function Home() {
             </Reveal>
             <Reveal delay={0.1} className="mx-auto mt-10 flex max-w-[420px] items-center justify-between rounded-xl border border-[#2e2e33] bg-black/20 py-2 pr-2 pl-5">
               <code className="font-mono text-[15px]">
-                <span className="text-orange">$</span> npx culvert http 3000
+                <span className="text-orange">$</span> npx @getculvert/culvert http 3000
               </code>
-              <CopyButton text="npx culvert http 3000" />
+              <CopyButton text="npx @getculvert/culvert http 3000" />
             </Reveal>
             <Reveal delay={0.2} className="mt-10">
               <Link

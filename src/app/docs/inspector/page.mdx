@@ -10,7 +10,7 @@ While a tunnel runs, the client serves an inspector on your machine:
 http://localhost:4040
 ```
 
-It lists every request that came through the tunnel, newest first.
+It lists the last 500 requests that came through the tunnel, newest first. If port 4040 is taken, the client tries 4041 to 4049 and prints the address it chose.
 
 ## What you can see
 
@@ -24,10 +24,14 @@ Webhook payloads from services like Stripe or GitHub show up formatted, so you c
 
 ## Replay a request
 
-Select a request and click **Replay**. The client sends the same request to your local app again.
+Select a request and click **Replay**. The client sends the same request straight to your local app again, not through the tunnel. The result shows up as a new entry tagged "replay".
+
+**Replay with edits** lets you change the method, headers or body first, and **Copy as curl** gives you the request as a command.
 
 This is the fastest way to debug a webhook handler: fix your code, then replay the original event instead of triggering a new one.
 
 ## Privacy
 
-The inspector runs on your machine and listens on `localhost` only. What the Culvert service itself logs is described in the [privacy policy](/privacy).
+The inspector runs on your machine and listens on `localhost` only. Captures are kept in memory, with bodies capped at 1 MB each, and are gone when the client exits. Nothing the inspector records is sent to Culvert.
+
+What the Culvert service itself logs is described in the [privacy policy](/privacy). It never stores request or response bodies.
